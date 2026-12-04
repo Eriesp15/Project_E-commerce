@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+uploads/
+openspec/
+.agents/
+*.md
+*.log
+.DS_Store
+Thumbs.db
+.vite/
+*.tsbuildinfo

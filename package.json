@@ -1,0 +1,25 @@
+{
+  "name": "business-hub",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev -w @business-hub/api",
+    "dev:web": "npm run dev -w @business-hub/web",
+    "build": "npm run build -w @business-hub/contracts && npm run build -w @business-hub/api && npm run build -w @business-hub/web",
+    "start": "npm run start -w @business-hub/api",
+    "test": "npm run test -w @business-hub/api && npm run test -w @business-hub/web",
+    "typecheck": "npm run typecheck -w @business-hub/contracts && npm run typecheck -w @business-hub/api && npm run typecheck -w @business-hub/web",
+    "db:generate": "npm run db:generate -w @business-hub/api",
+    "db:migrate": "npm run db:migrate -w @business-hub/api",
+    "db:seed": "npm run db:seed -w @business-hub/api",
+    "db:reset": "npm run db:reset -w @business-hub/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
